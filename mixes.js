@@ -27,6 +27,17 @@ const totalEl    = document.getElementById('time-total');
 const titleEl    = document.getElementById('player-title');
 const playlistEl = document.getElementById('playlist');
 
+// ── Sticky player refs ────────────────────────────────────────────────────────
+const stickyEl       = document.getElementById('player-sticky');
+const stickyTitleEl  = document.getElementById('player-title-sticky');
+const stickyProgress = document.getElementById('progress-sticky');
+const stickyVolume   = document.getElementById('volume-sticky');
+const btnPlaySticky  = document.getElementById('btn-play-sticky');
+const btnPrevSticky  = document.getElementById('btn-prev-sticky');
+const btnNextSticky  = document.getElementById('btn-next-sticky');
+const btnExpand      = document.getElementById('btn-expand');
+const sentinel       = document.getElementById('player-sentinel');
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function formatTime(secs) {
   if (!isFinite(secs) || isNaN(secs) || secs < 0) return '0:00';
@@ -45,9 +56,14 @@ function highlightActive() {
   });
 }
 
+// Updates both the in-page and sticky play/pause buttons together
 function setPlayIcon() {
-  btnPlay.textContent = isPlaying ? '⏸' : '▶';
-  btnPlay.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+  const icon  = isPlaying ? '⏸' : '▶';
+  const label = isPlaying ? 'Pause' : 'Play';
+  btnPlay.textContent = icon;
+  btnPlay.setAttribute('aria-label', label);
+  btnPlaySticky.textContent = icon;
+  btnPlaySticky.setAttribute('aria-label', label);
 }
 
 // ── Load a track ──────────────────────────────────────────────────────────────
@@ -69,6 +85,11 @@ function loadTrack(index, autoPlay) {
   } else {
     isPlaying = false;
   }
+
+  // Keep sticky bar in sync
+  stickyTitleEl.textContent = tracks[index].title;
+  stickyProgress.value      = 0;
+  setFill(stickyProgress, 0);
   setPlayIcon();
 }
 
@@ -82,7 +103,7 @@ tracks.forEach((track, i) => {
   playlistEl.appendChild(li);
 });
 
-// ── Controls ──────────────────────────────────────────────────────────────────
+// ── In-page controls ──────────────────────────────────────────────────────────
 btnPlay.addEventListener('click', () => {
   if (isPlaying) {
     audio.pause();
@@ -116,6 +137,9 @@ audio.addEventListener('timeupdate', () => {
     const pct = (audio.currentTime / audio.duration) * 100;
     progressEl.value = pct;
     setFill(progressEl, pct);
+    // Keep sticky progress bar in sync
+    stickyProgress.value = pct;
+    setFill(stickyProgress, pct);
   }
 });
 
@@ -124,7 +148,7 @@ audio.addEventListener('ended', () => {
   loadTrack(next, true);
 });
 
-// ── Seeking ───────────────────────────────────────────────────────────────────
+// ── In-page seeking ───────────────────────────────────────────────────────────
 progressEl.addEventListener('mousedown',  () => { isSeeking = true; });
 progressEl.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
 
@@ -144,7 +168,7 @@ progressEl.addEventListener('change', () => {
   }
 });
 
-// ── Volume ────────────────────────────────────────────────────────────────────
+// ── In-page volume ────────────────────────────────────────────────────────────
 audio.volume = parseFloat(volumeEl.value);
 setFill(volumeEl, parseFloat(volumeEl.value) * 100);
 
@@ -152,8 +176,91 @@ volumeEl.addEventListener('input', () => {
   const val = parseFloat(volumeEl.value);
   audio.volume = val;
   setFill(volumeEl, val * 100);
+  // Keep sticky volume slider in sync
+  stickyVolume.value = val;
+  setFill(stickyVolume, val * 100);
 });
 
 // ── Init ──────────────────────────────────────────────────────────────────────
-// Load first track into the player but do not autoplay.
 loadTrack(0, false);
+
+// ── Sticky play / pause ───────────────────────────────────────────────────────
+btnPlaySticky.addEventListener('click', () => {
+  if (isPlaying) {
+    audio.pause();
+    isPlaying = false;
+  } else {
+    audio.play();
+    isPlaying = true;
+  }
+  setPlayIcon();
+});
+
+// ── Sticky previous / next ────────────────────────────────────────────────────
+btnPrevSticky.addEventListener('click', () => {
+  const idx = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
+  loadTrack(idx, isPlaying);
+});
+
+btnNextSticky.addEventListener('click', () => {
+  const idx = (currentIndex + 1) % tracks.length;
+  loadTrack(idx, isPlaying);
+});
+
+// ── Sticky seeking (shares isSeeking flag with in-page bar) ──────────────────
+stickyProgress.addEventListener('mousedown',  () => { isSeeking = true; });
+stickyProgress.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
+
+stickyProgress.addEventListener('input', () => {
+  const pct = parseFloat(stickyProgress.value);
+  setFill(stickyProgress, pct);
+  progressEl.value = pct;
+  setFill(progressEl, pct);
+  if (isFinite(audio.duration) && audio.duration > 0) {
+    elapsedEl.textContent = formatTime((pct / 100) * audio.duration);
+  }
+});
+
+stickyProgress.addEventListener('change', () => {
+  isSeeking = false;
+  const pct = parseFloat(stickyProgress.value);
+  if (isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime = (pct / 100) * audio.duration;
+  }
+});
+
+// ── Sticky volume ─────────────────────────────────────────────────────────────
+setFill(stickyVolume, parseFloat(stickyVolume.value) * 100);
+
+stickyVolume.addEventListener('input', () => {
+  const val = parseFloat(stickyVolume.value);
+  audio.volume = val;
+  volumeEl.value = val;
+  setFill(volumeEl, val * 100);
+  setFill(stickyVolume, val * 100);
+});
+
+// ── Expand / collapse ─────────────────────────────────────────────────────────
+btnExpand.addEventListener('click', () => {
+  const isExpanded = stickyEl.classList.toggle('player-sticky--expanded');
+  btnExpand.setAttribute('aria-expanded', String(isExpanded));
+  btnExpand.setAttribute('aria-label', isExpanded ? 'Collapse player' : 'Expand player');
+});
+
+// ── IntersectionObserver: show sticky bar when in-page player scrolls away ───
+const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (!entry.isIntersecting) {
+      stickyEl.classList.add('player-sticky--visible');
+    } else {
+      stickyEl.classList.remove('player-sticky--visible');
+      // Always reset to compact when the in-page player comes back into view
+      stickyEl.classList.remove('player-sticky--expanded');
+      btnExpand.setAttribute('aria-expanded', 'false');
+      btnExpand.setAttribute('aria-label', 'Expand player');
+    }
+  },
+  { threshold: 0 }
+);
+
+observer.observe(sentinel);
