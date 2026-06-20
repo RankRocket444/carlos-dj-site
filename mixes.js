@@ -26,6 +26,7 @@ const elapsedEl  = document.getElementById('time-elapsed');
 const totalEl    = document.getElementById('time-total');
 const titleEl    = document.getElementById('player-title');
 const playlistEl = document.getElementById('playlist');
+const canvas     = document.getElementById('waveform');
 
 // ── Sticky player refs ────────────────────────────────────────────────────────
 const stickyEl       = document.getElementById('player-sticky');
@@ -66,6 +67,81 @@ function setPlayIcon() {
   btnPlaySticky.setAttribute('aria-label', label);
 }
 
+// ── Waveform (Web Audio API) ──────────────────────────────────────────────────
+let audioCtx    = null;
+let analyser    = null;
+let freqData    = null;
+let animFrameId = null;
+
+const canvasCtx = canvas.getContext('2d');
+const BAR_WIDTH = 3;
+const BAR_GAP   = 1;
+
+function resizeCanvas() {
+  canvas.width  = canvas.offsetWidth  || 600;
+  canvas.height = canvas.offsetHeight || 72;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+// Creates AudioContext and wires source → analyser → destination exactly once.
+// Safe to call from any play path; subsequent calls only resume a suspended context.
+function initAudio() {
+  if (audioCtx) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return;
+  }
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    const source = audioCtx.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  } catch (err) {
+    console.warn('Web Audio API unavailable:', err);
+    audioCtx = null;
+    analyser  = null;
+  }
+}
+
+function drawWaveform() {
+  animFrameId = requestAnimationFrame(drawWaveform);
+  analyser.getByteFrequencyData(freqData);
+
+  const W = canvas.width;
+  const H = canvas.height;
+  canvasCtx.clearRect(0, 0, W, H);
+
+  const barCount = Math.floor(W / (BAR_WIDTH + BAR_GAP));
+  const step     = Math.max(1, Math.floor(analyser.frequencyBinCount / barCount));
+
+  const gradient = canvasCtx.createLinearGradient(0, H, 0, 0);
+  gradient.addColorStop(0, 'rgba(139, 92, 246, 0.9)');
+  gradient.addColorStop(1, 'rgba(236, 72, 153, 0.8)');
+  canvasCtx.fillStyle = gradient;
+
+  for (let i = 0; i < barCount; i++) {
+    const value = freqData[i * step] / 255;
+    const barH  = Math.max(2, value * H);
+    canvasCtx.fillRect(i * (BAR_WIDTH + BAR_GAP), H - barH, BAR_WIDTH, barH);
+  }
+}
+
+// Starts the animation loop only after a successful audio.play() resolution.
+function startWaveform() {
+  if (!analyser || animFrameId !== null) return;
+  drawWaveform();
+}
+
+function stopWaveform() {
+  if (animFrameId !== null) {
+    cancelAnimationFrame(animFrameId);
+    animFrameId = null;
+  }
+}
+
 // ── Load a track ──────────────────────────────────────────────────────────────
 function loadTrack(index, autoPlay) {
   currentIndex = index;
@@ -80,7 +156,8 @@ function loadTrack(index, autoPlay) {
   highlightActive();
 
   if (autoPlay) {
-    audio.play();
+    initAudio();
+    audio.play().then(() => startWaveform()).catch(() => {});
     isPlaying = true;
   } else {
     isPlaying = false;
@@ -108,8 +185,10 @@ btnPlay.addEventListener('click', () => {
   if (isPlaying) {
     audio.pause();
     isPlaying = false;
+    stopWaveform();
   } else {
-    audio.play();
+    initAudio();
+    audio.play().then(() => startWaveform()).catch(() => {});
     isPlaying = true;
   }
   setPlayIcon();
@@ -189,8 +268,10 @@ btnPlaySticky.addEventListener('click', () => {
   if (isPlaying) {
     audio.pause();
     isPlaying = false;
+    stopWaveform();
   } else {
-    audio.play();
+    initAudio();
+    audio.play().then(() => startWaveform()).catch(() => {});
     isPlaying = true;
   }
   setPlayIcon();

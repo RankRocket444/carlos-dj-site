@@ -344,6 +344,15 @@ body {
   min-height: 1.6em;
 }
 
+/* ── Waveform canvas ── */
+#waveform {
+  width: 100%;
+  height: 72px;
+  display: block;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
 /* ── Progress row ── */
 .progress-row {
   display: flex;

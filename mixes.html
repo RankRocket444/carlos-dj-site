@@ -24,12 +24,15 @@
     <h1 class="mixes-heading">Mixes</h1>
 
     <!-- Hidden native audio element -->
-    <audio id="audio"></audio>
+    <audio id="audio" crossorigin="anonymous"></audio>
 
     <!-- Player Card -->
     <div class="player" id="player">
 
       <p class="player-title" id="player-title">Neon Arrival</p>
+
+      <!-- Waveform visualization -->
+      <canvas id="waveform" aria-hidden="true"></canvas>
 
       <!-- Progress bar row -->
       <div class="progress-row">
