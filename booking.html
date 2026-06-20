@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book — DJ Carlos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <span class="nav-logo">DJ CARLOS</span>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mixes.html">Mixes</a></li>
+      <li><a href="booking.html">Book</a></li>
+    </ul>
+  </nav>
+
+  <!-- Booking Page -->
+  <main class="booking-page">
+
+    <h1 class="booking-heading">Book Carlos</h1>
+
+    <!-- Shown when fetch returns an error or network fails -->
+    <div class="booking-error-banner" id="booking-error-banner" hidden>
+      <p id="error-banner-text">Submission failed. Please try again.</p>
+    </div>
+
+    <!-- Form card -->
+    <div class="form-card" id="form-card">
+      <form id="booking-form" action="https://formspree.io/f/xnjyeold" method="POST" novalidate>
+
+        <!-- Full Name -->
+        <div class="field-group">
+          <label class="field-label" for="field-name">Full Name</label>
+          <input
+            class="field-input"
+            id="field-name"
+            name="name"
+            type="text"
+            data-label="Full Name"
+            autocomplete="name"
+            placeholder="Your full name"
+          />
+          <span class="field-error" id="error-name" aria-live="polite"></span>
+        </div>
+
+        <!-- Email Address -->
+        <div class="field-group">
+          <label class="field-label" for="field-email">Email Address</label>
+          <input
+            class="field-input"
+            id="field-email"
+            name="email"
+            type="email"
+            data-label="Email Address"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+          <span class="field-error" id="error-email" aria-live="polite"></span>
+        </div>
+
+        <!-- Event Date -->
+        <div class="field-group">
+          <label class="field-label" for="field-date">Event Date</label>
+          <input
+            class="field-input"
+            id="field-date"
+            name="event_date"
+            type="date"
+            data-label="Event Date"
+          />
+          <span class="field-error" id="error-date" aria-live="polite"></span>
+        </div>
+
+        <!-- Event Type -->
+        <div class="field-group">
+          <label class="field-label" for="field-type">Event Type</label>
+          <select
+            class="field-select"
+            id="field-type"
+            name="event_type"
+            data-label="Event Type"
+          >
+            <option value="" disabled selected>Select event type</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Club Night">Club Night</option>
+            <option value="Private Party">Private Party</option>
+          </select>
+          <span class="field-error" id="error-type" aria-live="polite"></span>
+        </div>
+
+        <!-- Venue Name -->
+        <div class="field-group">
+          <label class="field-label" for="field-venue">Venue Name</label>
+          <input
+            class="field-input"
+            id="field-venue"
+            name="venue"
+            type="text"
+            data-label="Venue Name"
+            placeholder="Venue or location name"
+          />
+          <span class="field-error" id="error-venue" aria-live="polite"></span>
+        </div>
+
+        <!-- Budget Range -->
+        <div class="field-group">
+          <label class="field-label" for="field-budget">Budget Range</label>
+          <select
+            class="field-select"
+            id="field-budget"
+            name="budget"
+            data-label="Budget Range"
+          >
+            <option value="" disabled selected>Select budget range</option>
+            <option value="Under $500">Under $500</option>
+            <option value="$500–$1,000">$500–$1,000</option>
+            <option value="$1,000–$2,500">$1,000–$2,500</option>
+            <option value="$2,500+">$2,500+</option>
+          </select>
+          <span class="field-error" id="error-budget" aria-live="polite"></span>
+        </div>
+
+        <!-- Additional Details -->
+        <div class="field-group">
+          <label class="field-label" for="field-details">Additional Details</label>
+          <textarea
+            class="field-textarea"
+            id="field-details"
+            name="details"
+            data-label="Additional Details"
+            placeholder="Tell Carlos about your event, music preferences, or any special requests…"
+          ></textarea>
+          <span class="field-error" id="error-details" aria-live="polite"></span>
+        </div>
+
+        <button class="btn-submit" id="btn-submit" type="submit">
+          Send Booking Request
+        </button>
+
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Confirmation modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-check" aria-hidden="true">&#10003;</div>
+      <h2 class="modal-title" id="modal-title">Booking Request Sent!</h2>
+      <p class="modal-body">Carlos will review your request and get back to you within 24 hours.</p>
+      <button class="modal-close" id="modal-close">Close</button>
+    </div>
+  </div>
+
+  <script src="booking.js" defer></script>
+</body>
+</html>

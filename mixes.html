@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mixes — DJ Carlos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <span class="nav-logo">DJ CARLOS</span>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mixes.html">Mixes</a></li>
+      <li><a href="booking.html">Book</a></li>
+    </ul>
+  </nav>
+
+  <!-- Mixes Page -->
+  <main class="mixes-page">
+
+    <h1 class="mixes-heading">Mixes</h1>
+
+    <!-- Hidden native audio element -->
+    <audio id="audio"></audio>
+
+    <!-- Player Card -->
+    <div class="player">
+
+      <p class="player-title" id="player-title">Neon Arrival</p>
+
+      <!-- Progress bar row -->
+      <div class="progress-row">
+        <span class="time-display" id="time-elapsed">0:00</span>
+        <input
+          class="progress-input"
+          id="progress"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Seek"
+        />
+        <span class="time-display" id="time-total">0:00</span>
+      </div>
+
+      <!-- Transport controls -->
+      <div class="controls">
+        <button class="btn-control" id="btn-prev" aria-label="Previous">◀◀</button>
+        <button class="btn-control btn-play" id="btn-play" aria-label="Play">▶</button>
+        <button class="btn-control" id="btn-next" aria-label="Next">▶▶</button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-row">
+        <span class="volume-label">Vol</span>
+        <input
+          class="volume-input"
+          id="volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.8"
+          aria-label="Volume"
+        />
+      </div>
+
+    </div>
+
+    <!-- Playlist -->
+    <div class="playlist-container">
+      <h2 class="playlist-heading">Playlist</h2>
+      <ul class="playlist" id="playlist"></ul>
+    </div>
+
+  </main>
+
+  <script src="mixes.js" defer></script>
+</body>
+</html>
