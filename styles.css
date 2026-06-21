@@ -251,12 +251,22 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-.gig-card:hover {
-  border-color: var(--purple);
-  transform: translateY(-3px);
+/* Hover effects — pointer devices only */
+@media (hover: hover) {
+  .gig-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.22);
+  }
+}
+
+/* Tap feedback — touch devices */
+.gig-card:active {
+  transform: scale(0.97);
+  border-color: var(--pink);
 }
 
 .gig-date {
@@ -1050,5 +1060,16 @@ body {
 
   .booking-success {
     padding: 2.25rem 1.25rem;
+  }
+}
+.gigs-track {
+  padding-block: 0.75rem;
+  padding-inline: 0.75rem;
+  margin-block: -0.75rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gig-card:hover {
+    position: relative;
+    z-index: 2;
   }
 }
