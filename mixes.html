@@ -8,6 +8,14 @@
 </head>
 <body>
 
+  <!-- Page loading overlay -->
+  <div class="loading-overlay" aria-hidden="true">
+    <p class="loading-title">DJ CARLOS</p>
+    <div class="loading-bar-track">
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
   <!-- Navigation -->
   <nav class="nav">
     <span class="nav-logo">DJ CARLOS</span>
@@ -21,13 +29,13 @@
   <!-- Mixes Page -->
   <main class="mixes-page">
 
-    <h1 class="mixes-heading">Mixes</h1>
+    <h1 class="mixes-heading fade-up">Mixes</h1>
 
     <!-- Hidden native audio element -->
     <audio id="audio" crossorigin="anonymous"></audio>
 
     <!-- Player Card -->
-    <div class="player" id="player">
+    <div class="player fade-up" id="player">
 
       <p class="player-title" id="player-title">Neon Arrival</p>
 
@@ -78,12 +86,25 @@
     <div id="player-sentinel"></div>
 
     <!-- Playlist -->
-    <div class="playlist-container">
+    <div class="playlist-container fade-up">
       <h2 class="playlist-heading">Playlist</h2>
       <ul class="playlist" id="playlist"></ul>
     </div>
 
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-social" aria-label="Social links">
+        <a href="#" class="footer-link" aria-label="DJ Carlos on SoundCloud">SoundCloud</a>
+        <a href="#" class="footer-link" aria-label="DJ Carlos on Spotify">Spotify</a>
+        <a href="#" class="footer-link" aria-label="DJ Carlos on Instagram">Instagram</a>
+        <a href="#" class="footer-link" aria-label="DJ Carlos on YouTube">YouTube</a>
+      </nav>
+      <a href="mailto:bookings@djcarlos.mx" class="footer-link footer-email-link">bookings@djcarlos.mx</a>
+      <p class="footer-copy">&copy; 2026 DJ Carlos. All rights reserved.</p>
+    </div>
+  </footer>
 
   <!-- Sticky compact player (fixed to viewport bottom) -->
   <div class="player-sticky" id="player-sticky">
@@ -128,6 +149,7 @@
 
   </div>
 
+  <script src="site.js" defer></script>
   <script src="mixes.js" defer></script>
 </body>
 </html>

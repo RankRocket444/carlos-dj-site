@@ -59,7 +59,7 @@ function highlightActive() {
 
 // Updates both the in-page and sticky play/pause buttons together
 function setPlayIcon() {
-  const icon  = isPlaying ? '⏸' : '▶';
+  const icon = isPlaying ? '\u23F8\uFE0E' : '\u25B6\uFE0E';
   const label = isPlaying ? 'Pause' : 'Play';
   btnPlay.textContent = icon;
   btnPlay.setAttribute('aria-label', label);

@@ -1,3 +1,90 @@
+/* ══════════════════════════════════════════════
+   Loading Overlay
+══════════════════════════════════════════════ */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0D0D0D;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  animation: overlayOut 0.4s ease-in 0.8s forwards;
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; visibility: visible; }
+  to   { opacity: 0; visibility: hidden;  }
+}
+
+.loading-title {
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0 0 8px rgba(139, 92, 246, 0.9),
+    0 0 20px rgba(139, 92, 246, 0.7),
+    0 0 45px rgba(139, 92, 246, 0.5),
+    0 0 80px rgba(236, 72, 153, 0.35);
+}
+
+.loading-bar-track {
+  width: min(280px, 70vw);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8B5CF6, #EC4899);
+  border-radius: 2px;
+  animation: barGrow 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes barGrow {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Skip animation for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .loading-overlay {
+    animation-duration: 0.01ms;
+    animation-delay: 0.01ms;
+  }
+
+  .loading-bar {
+    animation: none;
+    width: 100%;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   Scroll Fade-up Animations
+══════════════════════════════════════════════ */
+
+/* Default: content fully visible (no-JS / before JS runs) */
+/* .js-scroll is added to <html> by site.js only when motion is allowed */
+
+.js-scroll .fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease var(--delay, 0s),
+              transform 0.55s ease var(--delay, 0s);
+}
+
+.js-scroll .fade-up--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ── Reset & Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -1044,6 +1131,75 @@ body {
   transform: translateY(0);
 }
 
+/* ══════════════════════════════════════════════
+   Site Footer
+══════════════════════════════════════════════ */
+.site-footer {
+  background: var(--bg);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  padding: 2.5rem 2rem 3rem;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.12);
+  padding-bottom: 1.1rem;
+  width: 100%;
+}
+
+.footer-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--purple);
+}
+
+.footer-email-link {
+  color: var(--pink);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.footer-email-link:hover {
+  color: var(--text);
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(160, 160, 160, 0.45);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .footer-social {
+    gap: 1.25rem;
+  }
+}
+
 /* ── Booking responsive ── */
 @media (max-width: 600px) {
   .booking-page {
@@ -1060,6 +1216,22 @@ body {
 
   .booking-success {
     padding: 2.25rem 1.25rem;
+  }
+
+  .field-input,
+  .field-select,
+  .field-textarea {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .field-textarea {
+    min-height: 96px;
+  }
+
+  .btn-submit {
+    min-height: 48px;
+    font-size: 1rem;
   }
 }
 .gigs-track {
