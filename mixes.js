@@ -11,9 +11,10 @@ const tracks = [
 ];
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let currentIndex = 0;
-let isPlaying    = false;
-let isSeeking    = false;
+let currentIndex    = 0;
+let isPlaying       = false;
+let isSeeking       = false;
+let isTransitioning = false;
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
 const audio      = document.getElementById('audio');
@@ -142,6 +143,45 @@ function stopWaveform() {
   }
 }
 
+// ── Skip transition ───────────────────────────────────────────────────────────
+
+function fadeVolume(targetVol, duration, onComplete) {
+  const startVol  = audio.volume;
+  const startTime = performance.now();
+  function step(now) {
+    const pct  = Math.min((now - startTime) / duration, 1);
+    audio.volume = startVol + (targetVol - startVol) * pct;
+    if (pct < 1) {
+      requestAnimationFrame(step);
+    } else {
+      audio.volume = targetVol;
+      if (onComplete) onComplete();
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// Fade out → load next/prev track → fade in.
+// When paused, falls through to the existing direct-load behavior.
+function skipWithFade(idx) {
+  if (isTransitioning) return;
+  if (!isPlaying) {
+    loadTrack(idx, false);
+    return;
+  }
+  isTransitioning = true;
+  const userVol = parseFloat(volumeEl.value);
+  fadeVolume(0, 250, () => {
+    loadTrack(idx, true);
+    // Override the volume restored by loadTrack so the fade-in has full range.
+    audio.volume = 0;
+    fadeVolume(userVol, 250, () => {
+      audio.volume    = userVol; // guarantee exact restoration
+      isTransitioning = false;
+    });
+  });
+}
+
 // ── Load a track ──────────────────────────────────────────────────────────────
 function loadTrack(index, autoPlay) {
   currentIndex = index;
@@ -196,12 +236,12 @@ btnPlay.addEventListener('click', () => {
 
 btnPrev.addEventListener('click', () => {
   const idx = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
-  loadTrack(idx, isPlaying);
+  skipWithFade(idx);
 });
 
 btnNext.addEventListener('click', () => {
   const idx = (currentIndex + 1) % tracks.length;
-  loadTrack(idx, isPlaying);
+  skipWithFade(idx);
 });
 
 // ── Audio events ──────────────────────────────────────────────────────────────
@@ -280,12 +320,12 @@ btnPlaySticky.addEventListener('click', () => {
 // ── Sticky previous / next ────────────────────────────────────────────────────
 btnPrevSticky.addEventListener('click', () => {
   const idx = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
-  loadTrack(idx, isPlaying);
+  skipWithFade(idx);
 });
 
 btnNextSticky.addEventListener('click', () => {
   const idx = (currentIndex + 1) % tracks.length;
-  loadTrack(idx, isPlaying);
+  skipWithFade(idx);
 });
 
 // ── Sticky seeking (shares isSeeking flag with in-page bar) ──────────────────
