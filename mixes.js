@@ -3,11 +3,11 @@
 // ── Playlist data ─────────────────────────────────────────────────────────────
 // Replace src values here when real audio files are ready.
 const tracks = [
-  { title: 'Neon Arrival',     src: 'https://samplelib.com/mp3/sample-3s.mp3'  },
-  { title: 'Midnight Circuit', src: 'https://samplelib.com/mp3/sample-6s.mp3'  },
-  { title: 'Voltage Rush',     src: 'https://samplelib.com/mp3/sample-9s.mp3'  },
-  { title: 'Afterhours Bloom', src: 'https://samplelib.com/mp3/sample-12s.mp3' },
-  { title: 'City Lights',      src: 'https://samplelib.com/mp3/sample-15s.mp3' },
+  { title: 'Neon Arrival',     src: './audio/track-01.mp3'},
+  { title: 'Midnight Circuit', src: './audio/track-02.mp3'},
+  { title: 'Voltage Rush',     src: './audio/track-03.mp3'},
+  { title: 'Afterhours Bloom', src: './audio/track-04.mp3'},
+  { title: 'City Lights',      src: './audio/track-05.mp3'},
 ];
 
 // ── State ─────────────────────────────────────────────────────────────────────
