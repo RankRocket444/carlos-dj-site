@@ -18,7 +18,7 @@
 
   <!-- Navigation -->
   <nav class="nav">
-    <span class="nav-logo">DJ CARLOS</span>
+    <a href="./index.html" class="nav-logo">DJ CARLOS</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="mixes.html">Mixes</a></li>
@@ -33,6 +33,54 @@
       <h1 class="hero-title">DJ CARLOS</h1>
       <p class="hero-tagline">Bringing the Beat to Mexico City &amp; Beyond.</p>
       <a href="booking.html" class="btn-book">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Mix Section -->
+  <section class="featured-mix">
+    <h2 class="featured-mix-heading fade-up">Featured Mix</h2>
+
+    <audio id="featured-audio" crossorigin="anonymous"></audio>
+
+    <div class="player fade-up" id="featured-player">
+
+      <p class="player-title" id="featured-player-title">City Lights</p>
+
+      <canvas id="featured-waveform" aria-hidden="true"></canvas>
+
+      <div class="progress-row">
+        <span class="time-display" id="featured-current-time">0:00</span>
+        <input
+          class="progress-input"
+          id="featured-progress"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Seek"
+        />
+        <span class="time-display" id="featured-duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn-control btn-play" id="featured-play" aria-label="Play">▶</button>
+      </div>
+
+      <div class="volume-row">
+        <span class="volume-label">Vol</span>
+        <input
+          class="volume-input"
+          id="featured-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.8"
+          aria-label="Volume"
+        />
+      </div>
+
     </div>
   </section>
 
@@ -89,5 +137,6 @@
   </footer>
 
   <script src="site.js" defer></script>
+  <script src="featured-mix.js" defer></script>
 </body>
 </html>
