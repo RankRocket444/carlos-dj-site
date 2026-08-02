@@ -64,6 +64,22 @@
     animation: none;
     width: 100%;
   }
+
+  .hero-gradient {
+    animation: none;
+  }
+
+  .hero-title {
+    animation: none;
+  }
+
+  .btn-book {
+    animation: none;
+  }
+
+  .btn-spinner {
+    animation: none;
+  }
 }
 
 /* ══════════════════════════════════════════════
@@ -1188,6 +1204,14 @@ body {
   font-size: 0.72rem;
   color: rgba(160, 160, 160, 0.45);
   letter-spacing: 0.05em;
+}
+
+.footer-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  max-width: 420px;
 }
 
 @media (max-width: 600px) {
