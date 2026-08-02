@@ -1200,6 +1200,12 @@ body {
   color: var(--text);
 }
 
+.footer-email-text {
+  color: var(--pink);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
 .footer-copy {
   font-size: 0.72rem;
   color: rgba(160, 160, 160, 0.45);
